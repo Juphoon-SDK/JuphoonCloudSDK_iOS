@@ -14,4 +14,4 @@ JuphoonCloudSDK 提供音视频通话、会议和涂鸦功能。Swift Package �
 
 ### 开始使用
 
-- <doc:GettingStarted>
+- [在 Xcode 中接入 SDK](GettingStarted.md)

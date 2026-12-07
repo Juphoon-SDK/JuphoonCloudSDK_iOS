@@ -1,0 +1,28 @@
+name: Validate Swift package
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+    paths:
+      - Package.swift
+      - .github/workflows/swiftpm-resolve.yml
+  pull_request:
+    paths:
+      - Package.swift
+      - .github/workflows/swiftpm-resolve.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse package manifest
+        run: swift package dump-package
+      - name: Resolve tagged package artifacts
+        if: github.ref_type == 'tag'
+        run: swift package resolve
